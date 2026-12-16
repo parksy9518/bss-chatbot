@@ -329,31 +329,49 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 def apply_byakuya_theme():
-    # 1. 추천 질문 버튼 및 채팅 UI 미세 다듬기 (천본앵 포인트 컬러 적용)
+    # 1. 전체 배경색 & 추천 질문 버튼 스타일 강제 적용
     st.markdown("""
     <style>
-    /* 추천 질문 및 일반 버튼 스타일 */
+    /* 전체 앱 배경색 강제 고정 */
+    .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] {
+        background-color: #0E1117 !important;
+        color: #F1F5F9 !important;
+    }
+    /* 하단 채팅 입력창 영역 배경 */
+    [data-testid="stBottom"], [data-testid="stBottom"] > div {
+        background-color: #0E1117 !important;
+    }
+    /* 사이드바 배경 */
+    [data-testid="stSidebar"] {
+        background-color: #161B26 !important;
+    }
+    /* 기본 텍스트 색상 */
+    .stMarkdown, p, span, label {
+        color: #F1F5F9 !important;
+    }
+    /* 추천 질문 및 버튼 스타일 */
     div.stButton > button {
-        background-color: #161B26;
-        color: #F1F5F9;
-        border: 1px solid #2D3548;
-        border-radius: 8px;
+        background-color: #161B26 !important;
+        color: #F1F5F9 !important;
+        border: 1px solid #2D3548 !important;
+        border-radius: 8px !important;
         transition: all 0.2s ease;
     }
     div.stButton > button:hover {
-        border-color: #F48FB1;
-        color: #F48FB1;
-        background-color: #1C2230;
+        border-color: #F48FB1 !important;
+        color: #F48FB1 !important;
+        background-color: #1C2230 !important;
     }
     </style>
     """, unsafe_allow_html=True)
 
-    # 2. 천본앵(벚꽃잎) 흩날림 효과
+    # 2. 진짜 벚꽃잎(끝이 갈라진 꽃잎 모양) 흩날림 효과
     sakura_js = """
     <script>
     (function() {
         const parentDoc = window.parent.document;
-        if (parentDoc.getElementById('sakura-canvas')) return;
+        const oldCanvas = parentDoc.getElementById('sakura-canvas');
+        if (oldCanvas) oldCanvas.remove();
 
         const canvas = parentDoc.createElement('canvas');
         canvas.id = 'sakura-canvas';
@@ -375,31 +393,49 @@ def apply_byakuya_theme():
             height = canvas.height = window.parent.innerHeight;
         });
 
-        const petalCount = 30;
+        const petalCount = 32;
         const petals = [];
 
         for (let i = 0; i < petalCount; i++) {
             petals.push({
                 x: Math.random() * width,
                 y: Math.random() * height,
-                size: Math.random() * 5 + 4,
+                size: Math.random() * 6 + 6,
                 speedY: Math.random() * 1.1 + 0.5,
                 speedX: Math.random() * 0.8 - 0.4,
-                angle: Math.random() * 360,
+                angle: Math.random() * Math.PI * 2,
                 spin: (Math.random() - 0.5) * 0.03,
-                opacity: Math.random() * 0.45 + 0.4
+                flip: Math.random() * Math.PI,
+                flipSpeed: Math.random() * 0.03 + 0.01,
+                opacity: Math.random() * 0.45 + 0.45
             });
         }
 
-        function drawPetal(p) {
+        function drawSakuraPetal(p) {
             ctx.save();
             ctx.translate(p.x, p.y);
             ctx.rotate(p.angle);
+            // 바람에 뒤집히는 입체감 표현
+            ctx.scale(1, Math.cos(p.flip) * 0.6 + 0.4);
+
+            const s = p.size;
             ctx.beginPath();
-            ctx.moveTo(0, 0);
-            ctx.bezierCurveTo(p.size / 2, -p.size / 2, p.size, p.size / 3, 0, p.size);
-            ctx.bezierCurveTo(-p.size, p.size / 3, -p.size / 2, -p.size / 2, 0, 0);
-            ctx.fillStyle = `rgba(255, 183, 197, ${p.opacity})`;
+            // 꽃잎 밑동(뾰족한 꼭지)에서 시작
+            ctx.moveTo(0, s * 0.6);
+            // 왼쪽 둥근 곡선
+            ctx.bezierCurveTo(-s * 0.75, s * 0.3, -s * 0.65, -s * 0.5, -s * 0.18, -s * 0.65);
+            // 벚꽃잎 끝부분의 특징적인 작은 V자 홈
+            ctx.lineTo(0, -s * 0.42);
+            ctx.lineTo(s * 0.18, -s * 0.65);
+            // 오른쪽 둥근 곡선으로 밑동 복귀
+            ctx.bezierCurveTo(s * 0.65, -s * 0.5, s * 0.75, s * 0.3, 0, s * 0.6);
+            ctx.closePath();
+
+            // 은은한 벚꽃 그라데이션 채우기
+            const grad = ctx.createLinearGradient(0, -s * 0.6, 0, s * 0.6);
+            grad.addColorStop(0, `rgba(255, 218, 228, ${p.opacity})`);
+            grad.addColorStop(1, `rgba(244, 143, 177, ${p.opacity})`);
+            ctx.fillStyle = grad;
             ctx.fill();
             ctx.restore();
         }
@@ -408,17 +444,18 @@ def apply_byakuya_theme():
             ctx.clearRect(0, 0, width, height);
             for (let p of petals) {
                 p.y += p.speedY;
-                p.x += p.speedX + Math.sin(p.y * 0.01) * 0.35;
+                p.x += p.speedX + Math.sin(p.y * 0.012) * 0.4;
                 p.angle += p.spin;
+                p.flip += p.flipSpeed;
 
-                if (p.y > height) {
-                    p.y = -10;
+                if (p.y > height + 15) {
+                    p.y = -15;
                     p.x = Math.random() * width;
                 }
-                if (p.x > width) p.x = 0;
-                if (p.x < 0) p.x = width;
+                if (p.x > width + 15) p.x = -15;
+                if (p.x < -15) p.x = width + 15;
 
-                drawPetal(p);
+                drawSakuraPetal(p);
             }
             window.parent.requestAnimationFrame(animate);
         }
@@ -428,8 +465,8 @@ def apply_byakuya_theme():
     """
     components.html(sakura_js, height=0, width=0)
 
-# 페이지 설정 아래에서 호출
 apply_byakuya_theme()
+
 
 # ───────────────── 🔒 엔진 호출 (질문 → 답변) ─────────────────
 def ask(q):
