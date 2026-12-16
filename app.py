@@ -325,6 +325,111 @@ if SUGGESTED_QUESTIONS and not missing:
 typed = st.chat_input(CHAT_PLACEHOLDER, disabled=bool(missing))
 question = clicked or typed
 
+import streamlit as st
+import streamlit.components.v1 as components
+
+def apply_byakuya_theme():
+    # 1. 추천 질문 버튼 및 채팅 UI 미세 다듬기 (천본앵 포인트 컬러 적용)
+    st.markdown("""
+    <style>
+    /* 추천 질문 및 일반 버튼 스타일 */
+    div.stButton > button {
+        background-color: #161B26;
+        color: #F1F5F9;
+        border: 1px solid #2D3548;
+        border-radius: 8px;
+        transition: all 0.2s ease;
+    }
+    div.stButton > button:hover {
+        border-color: #F48FB1;
+        color: #F48FB1;
+        background-color: #1C2230;
+    }
+    </style>
+    """, unsafe_allow_html=True)
+
+    # 2. 천본앵(벚꽃잎) 흩날림 효과
+    sakura_js = """
+    <script>
+    (function() {
+        const parentDoc = window.parent.document;
+        if (parentDoc.getElementById('sakura-canvas')) return;
+
+        const canvas = parentDoc.createElement('canvas');
+        canvas.id = 'sakura-canvas';
+        canvas.style.position = 'fixed';
+        canvas.style.top = '0';
+        canvas.style.left = '0';
+        canvas.style.width = '100vw';
+        canvas.style.height = '100vh';
+        canvas.style.pointerEvents = 'none';
+        canvas.style.zIndex = '999999';
+        parentDoc.body.appendChild(canvas);
+
+        const ctx = canvas.getContext('2d');
+        let width = canvas.width = window.parent.innerWidth;
+        let height = canvas.height = window.parent.innerHeight;
+
+        window.parent.addEventListener('resize', () => {
+            width = canvas.width = window.parent.innerWidth;
+            height = canvas.height = window.parent.innerHeight;
+        });
+
+        const petalCount = 30;
+        const petals = [];
+
+        for (let i = 0; i < petalCount; i++) {
+            petals.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                size: Math.random() * 5 + 4,
+                speedY: Math.random() * 1.1 + 0.5,
+                speedX: Math.random() * 0.8 - 0.4,
+                angle: Math.random() * 360,
+                spin: (Math.random() - 0.5) * 0.03,
+                opacity: Math.random() * 0.45 + 0.4
+            });
+        }
+
+        function drawPetal(p) {
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.angle);
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.bezierCurveTo(p.size / 2, -p.size / 2, p.size, p.size / 3, 0, p.size);
+            ctx.bezierCurveTo(-p.size, p.size / 3, -p.size / 2, -p.size / 2, 0, 0);
+            ctx.fillStyle = `rgba(255, 183, 197, ${p.opacity})`;
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            for (let p of petals) {
+                p.y += p.speedY;
+                p.x += p.speedX + Math.sin(p.y * 0.01) * 0.35;
+                p.angle += p.spin;
+
+                if (p.y > height) {
+                    p.y = -10;
+                    p.x = Math.random() * width;
+                }
+                if (p.x > width) p.x = 0;
+                if (p.x < 0) p.x = width;
+
+                drawPetal(p);
+            }
+            window.parent.requestAnimationFrame(animate);
+        }
+        animate();
+    })();
+    </script>
+    """
+    components.html(sakura_js, height=0, width=0)
+
+# 페이지 설정 아래에서 호출
+apply_byakuya_theme()
 
 # ───────────────── 🔒 엔진 호출 (질문 → 답변) ─────────────────
 def ask(q):
