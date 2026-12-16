@@ -345,14 +345,19 @@ def apply_byakuya_theme():
     [data-testid="stSidebar"] {
         background-color: #161B26 !important;
     }
-    /* 안내문(Notice) 박스 (st.info / st.warning / st.expander 등) */
-    [data-testid="stAlert"], .stAlert, [data-testid="stExpander"], div[data-baseweb="notification"] {
+        /* 안내문(Notice) 박스 및 커스텀 HTML 박스·컨테이너 강제 다크화 */
+    [data-testid="stAlert"], .stAlert, [data-testid="stExpander"],
+    div[data-baseweb="notification"],
+    [data-testid="stVerticalBlockBorderWrapper"],
+    [data-testid="stMarkdownContainer"] div[style*="background"] {
         background-color: #161B26 !important;
+        background: #161B26 !important;
         color: #F1F5F9 !important;
         border: 1px solid #2D3548 !important;
         border-left: 4px solid #F48FB1 !important;
         border-radius: 8px !important;
     }
+
     /* 채팅 말풍선 배경 */
     [data-testid="stChatMessage"] {
         background-color: #161B26 !important;
