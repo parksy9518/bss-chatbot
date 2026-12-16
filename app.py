@@ -332,7 +332,7 @@ def apply_byakuya_theme():
     # 1. 전체 배경색 & 추천 질문 버튼 스타일 강제 적용
     st.markdown("""
     <style>
-    /* 전체 앱 배경색 강제 고정 */
+        /* 전체 앱 배경색 */
     .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] {
         background-color: #0E1117 !important;
         color: #F1F5F9 !important;
@@ -345,8 +345,22 @@ def apply_byakuya_theme():
     [data-testid="stSidebar"] {
         background-color: #161B26 !important;
     }
+    /* 안내문(Notice) 박스 (st.info / st.warning / st.expander 등) */
+    [data-testid="stAlert"], .stAlert, [data-testid="stExpander"], div[data-baseweb="notification"] {
+        background-color: #161B26 !important;
+        color: #F1F5F9 !important;
+        border: 1px solid #2D3548 !important;
+        border-left: 4px solid #F48FB1 !important;
+        border-radius: 8px !important;
+    }
+    /* 채팅 말풍선 배경 */
+    [data-testid="stChatMessage"] {
+        background-color: #161B26 !important;
+        border: 1px solid #232A3B !important;
+        border-radius: 10px !important;
+    }
     /* 기본 텍스트 색상 */
-    .stMarkdown, p, span, label {
+    .stMarkdown, .stMarkdown p, .stMarkdown li, p, span, label, h1, h2, h3 {
         color: #F1F5F9 !important;
     }
     /* 추천 질문 및 버튼 스타일 */
@@ -362,6 +376,7 @@ def apply_byakuya_theme():
         color: #F48FB1 !important;
         background-color: #1C2230 !important;
     }
+
     </style>
     """, unsafe_allow_html=True)
 
