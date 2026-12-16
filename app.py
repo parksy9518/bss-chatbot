@@ -361,15 +361,14 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 def apply_byakuya_theme():
-    # 1. 전체 배경색 & 추천 질문 버튼 스타일 강제 적용
     st.markdown("""
     <style>
-        /* 전체 앱 배경색 */
+    /* 전체 앱 배경색 */
     .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] {
         background-color: #0E1117 !important;
         color: #F1F5F9 !important;
     }
-    /* 하단 채팅 입력창 영역 배경 */
+    /* 하단 채팅 입력창 주변 여백 배경 */
     [data-testid="stBottom"], [data-testid="stBottom"] > div {
         background-color: #0E1117 !important;
     }
@@ -377,19 +376,6 @@ def apply_byakuya_theme():
     [data-testid="stSidebar"] {
         background-color: #161B26 !important;
     }
-        /* 안내문(Notice) 박스 및 커스텀 HTML 박스·컨테이너 강제 다크화 */
-    [data-testid="stAlert"], .stAlert, [data-testid="stExpander"],
-    div[data-baseweb="notification"],
-    [data-testid="stVerticalBlockBorderWrapper"],
-    [data-testid="stMarkdownContainer"] div[style*="background"] {
-        background-color: #161B26 !important;
-        background: #161B26 !important;
-        color: #F1F5F9 !important;
-        border: 1px solid #2D3548 !important;
-        border-left: 4px solid #F48FB1 !important;
-        border-radius: 8px !important;
-    }
-
     /* 채팅 말풍선 배경 */
     [data-testid="stChatMessage"] {
         background-color: #161B26 !important;
@@ -413,14 +399,31 @@ def apply_byakuya_theme():
         color: #F48FB1 !important;
         background-color: #1C2230 !important;
     }
-
+    /* 하단 채팅 입력창 스타일 (입력 중 글씨 선명하게 표시) */
+    [data-testid="stChatInput"],
+    [data-testid="stChatInput"] > div,
+    [data-testid="stChatInput"] textarea {
+        background-color: #161B26 !important;
+        color: #F1F5F9 !important;
+        caret-color: #F48FB1 !important;
+    }
+    [data-testid="stChatInput"] {
+        border: 1px solid #2D3548 !important;
+        border-radius: 12px !important;
+    }
+    [data-testid="stChatInput"]:focus-within {
+        border-color: #F48FB1 !important;
+    }
+    [data-testid="stChatInput"] textarea::placeholder {
+        color: #94A3B8 !important;
+        opacity: 1 !important;
+    }
+    [data-testid="stChatInput"] button {
+        color: #F48FB1 !important;
+    }
     </style>
     """, unsafe_allow_html=True)
 
-    
-
-
-    # 2. 진짜 벚꽃잎(끝이 갈라진 꽃잎 모양) 흩날림 효과
     sakura_js = """
     <script>
     (function() {
@@ -470,23 +473,17 @@ def apply_byakuya_theme():
             ctx.save();
             ctx.translate(p.x, p.y);
             ctx.rotate(p.angle);
-            // 바람에 뒤집히는 입체감 표현
             ctx.scale(1, Math.cos(p.flip) * 0.6 + 0.4);
 
             const s = p.size;
             ctx.beginPath();
-            // 꽃잎 밑동(뾰족한 꼭지)에서 시작
             ctx.moveTo(0, s * 0.6);
-            // 왼쪽 둥근 곡선
             ctx.bezierCurveTo(-s * 0.75, s * 0.3, -s * 0.65, -s * 0.5, -s * 0.18, -s * 0.65);
-            // 벚꽃잎 끝부분의 특징적인 작은 V자 홈
             ctx.lineTo(0, -s * 0.42);
             ctx.lineTo(s * 0.18, -s * 0.65);
-            // 오른쪽 둥근 곡선으로 밑동 복귀
             ctx.bezierCurveTo(s * 0.65, -s * 0.5, s * 0.75, s * 0.3, 0, s * 0.6);
             ctx.closePath();
 
-            // 은은한 벚꽃 그라데이션 채우기
             const grad = ctx.createLinearGradient(0, -s * 0.6, 0, s * 0.6);
             grad.addColorStop(0, `rgba(255, 218, 228, ${p.opacity})`);
             grad.addColorStop(1, `rgba(244, 143, 177, ${p.opacity})`);
