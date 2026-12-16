@@ -417,6 +417,32 @@ def apply_byakuya_theme():
     </style>
     """, unsafe_allow_html=True)
 
+      /* 하단 채팅 입력창 스타일 (입력하는 도중 글씨가 안 보이는 문제 해결) */
+    [data-testid="stChatInput"],
+    [data-testid="stChatInput"] > div,
+    [data-testid="stChatInput"] textarea {
+        background-color: #161B26 !important;
+        color: #F1F5F9 !important;
+        caret-color: #F48FB1 !important; /* 깜빡이는 입력 커서도 벚꽃색으로 */
+    }
+    [data-testid="stChatInput"] {
+        border: 1px solid #2D3548 !important;
+        border-radius: 12px !important;
+    }
+    [data-testid="stChatInput"]:focus-within {
+        border-color: #F48FB1 !important; /* 입력창 클릭 시 테두리 벚꽃색 강조 */
+    }
+    /* 입력창 안내 문구(placeholder) 색상 */
+    [data-testid="stChatInput"] textarea::placeholder {
+        color: #94A3B8 !important;
+        opacity: 1 !important;
+    }
+    /* 입력창 오른쪽 전송 버튼 아이콘 색상 */
+    [data-testid="stChatInput"] button {
+        color: #F48FB1 !important;
+    }
+
+
     # 2. 진짜 벚꽃잎(끝이 갈라진 꽃잎 모양) 흩날림 효과
     sakura_js = """
     <script>
