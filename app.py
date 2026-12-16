@@ -202,7 +202,22 @@ st.title(APP_TITLE)
 if APP_SUBTITLE:
     st.caption(APP_SUBTITLE)
 if EXHIBIT and NOTICE:
-    st.info(NOTICE)
+    notice_html = NOTICE.replace("\n", "<br>")
+    st.markdown(f"""
+    <div style="
+        background-color: #161B26;
+        color: #F1F5F9;
+        border: 1px solid #2D3548;
+        border-left: 4px solid #F48FB1;
+        border-radius: 8px;
+        padding: 16px 20px;
+        margin: 10px 0 18px 0;
+        line-height: 1.65;
+        font-size: 0.95rem;
+    ">
+        {notice_html}
+    </div>
+    """, unsafe_allow_html=True)
 
 
 # ───────────────── 🔒 설정 점검 ─────────────────
