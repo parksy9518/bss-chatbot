@@ -198,26 +198,23 @@ else:
 
 
 # ───────────────── ✏️ 상단 제목 (문구·배치 수정 가능) ─────────────────
-st.title(APP_TITLE)
-if APP_SUBTITLE:
-    st.caption(APP_SUBTITLE)
-if EXHIBIT and NOTICE:
-    notice_html = NOTICE.replace("\n", "<br>")
-    st.markdown(f"""
-    <div style="
-        background-color: #161B26;
-        color: #F1F5F9;
-        border: 1px solid #2D3548;
-        border-left: 4px solid #F48FB1;
-        border-radius: 8px;
-        padding: 16px 20px;
-        margin: 10px 0 18px 0;
-        line-height: 1.65;
-        font-size: 0.95rem;
-    ">
-        {notice_html}
-    </div>
-    """, unsafe_allow_html=True)
+st.markdown("""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&display=swap');
+
+.byakuya-title {
+    font-family: 'Nanum Myeongjo', serif !important;
+    font-size: 2.3rem !important;
+    font-weight: 800 !important;
+    color: #F8FAFC !important;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.2rem;
+    text-shadow: 0 0 18px rgba(244, 143, 177, 0.28);
+}
+</style>
+""", unsafe_allow_html=True)
+
+st.markdown(f'<div class="byakuya-title">{APP_TITLE}</div>', unsafe_allow_html=True)
 
 
 # ───────────────── 🔒 설정 점검 ─────────────────
