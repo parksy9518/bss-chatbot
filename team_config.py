@@ -38,4 +38,4 @@ EXHIBIT_MODE = True
 
 # 4. AI 사용 표기
 #    이 앱을 AI 도구로 변형했다면 무엇을 어떻게 했는지 적습니다. 화면 맨 아래에 표시됩니다.
-AI_USE_NOTE = "Gemini-Hydrogen으로 재목 폰트 변경, 배경 및 Notice 배경 색 변경, 글자 색 변경, 벚꽃 휘날리는 이펙트를 추가함."                                # 예: "ChatGPT로 대화 상대 선택 버튼을 추가함"
+AI_USE_NOTE = "Gemini-Hydrogen으로 재목 폰트 변경, 배경 및 Notice 배경 색 변경, 글자 색 변경, 벚꽃 휘날리는 이펙트를 추가하였습니다."                                # 예: "ChatGPT로 대화 상대 선택 버튼을 추가함"
